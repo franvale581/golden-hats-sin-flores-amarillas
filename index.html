@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Flores Amarillas - Golden Hats</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <link rel="shortcut icon" href="./assets/logos/top.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- video fuera del entry-screen para que no desaparezca con el fade -->
+    <video
+        id="intro-video"
+        src="./video.mp4"
+        playsinline
+        webkit-playsinline
+        preload="auto"
+        muted
+    ></video>
+
+    <!-- pantalla de entrada — encima del video -->
+    <div id="entry-screen">
+        <div class="entry-overlay"></div>
+        <div class="entry-content">
+            <p class="entry-label">GOLDEN HATS</p>
+            <h1 class="entry-title">Sin Flores<br>Amarillas</h1>
+            <button id="enter-btn" aria-label="Entrar al sitio">
+                <span class="btn-text">ENTER</span>
+                <span class="btn-glow"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- UI del video — también fuera, mismo z-index que el video -->
+    <button id="skip-btn" aria-label="Saltar intro">
+        SKIP <span class="skip-arrow">›</span>
+    </button>
+    <div id="video-progress-wrap">
+        <div id="video-progress-bar"></div>
+    </div>
+
+    <!-- contenido principal -->
+    <main id="main-screen">
+
+        <header class="site-header fade-up delay-1">
+            <p class="drop-label">DROP 002</p>
+            <h2 class="drop-title">Sin Flores Amarillas</h2>
+        </header>
+
+        <div class="product-container fade-up delay-2">
+            <div class="product-img">
+                <img src="./product.png" alt="Flores Amarillas - Golden Hats">
+            </div>
+        </div>
+
+        <div class="verify-container fade-up delay-3">
+            <button id="verifyBtn" class="verify-btn" aria-label="Verificar producto">
+                <span class="verify-label">VERIFICAR</span>
+            </button>
+            <div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="success" aria-live="polite">
+                <svg class="check-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle class="check-circle" cx="20" cy="20" r="18" stroke-width="2"/>
+                    <polyline class="check-mark" points="12,21 18,27 29,14" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>PRODUCTO VERIFICADO</span>
+            </div>
+        </div>
+
+        <footer class="footer fade-up delay-4">
+            <model-viewer
+                src="./3d/logo3d3.glb"
+                alt="Golden Hats logo"
+                auto-rotate
+                rotation-per-second="30deg"
+                camera-controls="false"
+                interaction-prompt="none"
+                disable-zoom
+                disable-pan
+                orientation="0deg 0deg 0deg"
+                class="logo-3d"
+            ></model-viewer>
+            <p class="footer-copy">© 2026 Golden Hats. Powered by Focus Vision.</p>
+        </footer>
+
+    </main>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>
